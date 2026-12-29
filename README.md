@@ -1,150 +1,86 @@
-# Coleção de Aplicações em Go
+# Go Backend
 
-Esta é uma coleção de aplicações desenvolvidas em Go, cada uma demonstrando diferentes conceitos, arquiteturas e padrões de design.
+[![Testes](https://github.com/caiquemiranda/go-backend/actions/workflows/testes.yml/badge.svg)](https://github.com/caiquemiranda/go-backend/actions/workflows/testes.yml)
 
-## Aplicações Disponíveis
+Trilha de 15 projetos de backend em Go, de um servidor HTTP com a biblioteca padrão a uma API com arquitetura hexagonal. Cada pasta é um projeto independente.
 
-### App01 - Hello World
-Introdução básica à linguagem Go, imprimindo "Hello World" na tela.
-- **Conceitos**: Sintaxe básica de Go, pacotes, função main
-- **Docker**: `docker-compose -f docker-compose-app01.yml up`
+## Por onde começar
 
-### App02 - Variáveis e Tipos
-Demonstração dos tipos de dados e variáveis em Go.
-- **Conceitos**: Tipos de dados, declaração de variáveis, conversões
-- **Docker**: `docker-compose -f docker-compose-app02.yml up`
+| Quero ver | Vá para |
+|---|---|
+| Uma API organizada em camadas | [app14](app14) |
+| Login, tokens JWT e perfis de acesso | [app10](app10) |
+| Arquitetura hexagonal | [app15](app15) |
+| Testes unitários e de integração | [app13](app13) |
+| Banco de dados, com SQL ou com ORM | [app08](app08) e [app09](app09) |
 
-### App03 - Estruturas de Controle
-Implementação de estruturas de controle em Go.
-- **Conceitos**: If/else, loops, switch, defer
-- **Docker**: `docker-compose -f docker-compose-app03.yml up`
+## Projetos
 
-### App04 - Funções
-Aplicação demonstrando uso de funções em Go.
-- **Conceitos**: Declaração de funções, retornos múltiplos, funções anônimas
-- **Docker**: `docker-compose -f docker-compose-app04.yml up`
+### Fundamentos de HTTP, só com a biblioteca padrão
 
-### App05 - Estruturas e Interfaces
-Demonstração de estruturas e interfaces em Go.
-- **Conceitos**: Structs, métodos, interfaces, embedding
-- **Docker**: `docker-compose -f docker-compose-app05.yml up`
+| Projeto | O que faz |
+|---|---|
+| [app01](app01) | Servidor HTTP que responde uma mensagem |
+| [app02](app02) | Rotas e métodos HTTP |
+| [app03](app03) | Leitura e resposta em JSON |
+| [app04](app04) | API de produtos em memória, com categorias |
+| [app05](app05) | CRUD de tarefas, com acesso concorrente protegido por mutex |
+| [app06](app06) | Validação de cadastro e login, incluindo CPF |
 
-### App06 - Concorrência
-Aplicação demonstrando concorrência em Go.
-- **Conceitos**: Goroutines, channels, select, WaitGroups
-- **Docker**: `docker-compose -f docker-compose-app06.yml up`
+### Organização e banco de dados
 
-### App07 - APIs REST Básicas
-Implementação de uma API REST simples.
-- **Conceitos**: HTTP handlers, rotas, JSON
-- **Docker**: `docker-compose -f docker-compose-app07.yml up`
+| Projeto | O que faz |
+|---|---|
+| [app07](app07) | API de livros separada em handlers, serviços e modelos |
+| [app08](app08) | CRUD de notas com SQLite e `database/sql` |
+| [app09](app09) | Produtos com GORM e SQLite |
 
-### App08 - Templates HTML
-Aplicação web com templates HTML.
-- **Conceitos**: Templates, parsing, renderização
-- **Docker**: `docker-compose -f docker-compose-app08.yml up`
+### Segurança, arquivos e testes
 
-### App09 - Banco de Dados
-Aplicação com integração a banco de dados.
-- **Conceitos**: SQL, CRUD, migrations
-- **Docker**: `docker-compose -f docker-compose-app09.yml up`
+| Projeto | O que faz |
+|---|---|
+| [app10](app10) | Autenticação JWT, renovação de token e perfis de acesso |
+| [app11](app11) | Middlewares de log e de autenticação básica |
+| [app12](app12) | Envio, download e exclusão de arquivos por uma página web |
+| [app13](app13) | Calculadora HTTP com testes unitários e de integração |
 
-### App10 - Padrões de Design
-Implementação de padrões de design em Go.
-- **Conceitos**: Singleton, Factory, Observer, etc.
-- **Docker**: `docker-compose -f docker-compose-app10.yml up`
+### Arquitetura
 
-### App11 - Middleware para Autenticação e Logging
-Demonstra a implementação e uso de middlewares em Go para autenticação básica HTTP e logging de requisições.
-- **Conceitos**: Middlewares, Autenticação Básica, Logging, Http Handlers
-- **Docker**: `docker-compose -f docker-compose-app11.yml up`
+| Projeto | O que faz |
+|---|---|
+| [app14](app14) | API de tarefas com configuração, camadas e encerramento controlado |
+| [app15](app15) | Base de um blog em arquitetura hexagonal. Cadastro, login e perfil funcionam; as rotas de posts e comentários ainda não foram ligadas |
 
-### App12 - Upload de Arquivos
-Sistema completo de gerenciamento de uploads de arquivos com interface web.
-- **Conceitos**: Manipulação de arquivos, formulários multipart, templates HTML
-- **Docker**: `docker-compose -f docker-compose-app12.yml up`
+## Como rodar
 
-### App13 - Testes Automatizados
-Calculadora com API web que demonstra testes unitários e de integração.
-- **Conceitos**: Testes unitários, testes de integração, table-driven tests, mocking
-- **Docker**: `docker-compose -f docker-compose-app13.yml up`
-
-### App14 - API RESTful com Boas Práticas
-API RESTful para gerenciamento de tarefas usando boas práticas de desenvolvimento.
-- **Conceitos**: Arquitetura limpa, CRUD, middleware, graceful shutdown
-- **Docker**: `docker-compose -f docker-compose-app14.yml up`
-
-### App15 - Blog API com Arquitetura Hexagonal
-API completa para um blog usando arquitetura hexagonal (ports and adapters).
-- **Conceitos**: Arquitetura hexagonal, SOLID, JWT, domínio rico
-- **Docker**: `docker-compose -f docker-compose-app15.yml up`
-
-## Como Executar as Aplicações
-
-Cada aplicação pode ser executada individualmente usando Go diretamente ou via Docker Compose.
-
-### Usando Go
+Com Docker, sem instalar o Go:
 
 ```bash
-# Navegar até o diretório da aplicação
-cd app01
-
-# Executar a aplicação
-go run main.go
+docker compose up --build app10
 ```
 
-### Usando Docker Compose
+O app responde em `http://localhost:8010`: a porta é 80 mais o número do projeto. Sem o nome, o comando sobe os 15.
+
+Com Go 1.21 ou mais novo:
 
 ```bash
-# Executar uma aplicação específica
-docker-compose -f docker-compose-app01.yml up
-
-# Parar a aplicação
-docker-compose -f docker-compose-app01.yml down
+cd app10
+go run .
 ```
 
-### Usando o Script de Execução
+Nesse caso, a porta é a 8080. Nos apps 14 e 15, use `go run ./cmd/server` e `go run ./cmd/api`. Os apps 08 e 09 usam SQLite e precisam de um compilador C, como o GCC.
 
-Um script Bash foi criado para facilitar a execução das aplicações:
+Os apps 10 e 15 leem as chaves dos tokens das variáveis `JWT_SECRET` e, no app 10, `JWT_REFRESH_SECRET`. Sem elas, usam chaves temporárias.
+
+## Testes
 
 ```bash
-# Dar permissão de execução ao script (Linux/Mac)
-chmod +x run-all-apps.sh
-
-# Executar o script
-./run-all-apps.sh
+cd app10
+go test ./...
 ```
 
-O script oferece um menu interativo para escolher qual aplicação executar, incluindo a opção de executar todas as aplicações simultaneamente.
+A cada PR, o GitHub compila e testa os 15 projetos e confere se todos sobem no Docker.
 
-## Requisitos
+## Licença
 
-- Go 1.16+ (para execução local)
-- Docker e Docker Compose (para execução via contêineres)
-
-## Estrutura do Repositório
-
-Cada aplicação está em seu próprio diretório e é independente das demais:
-
-```
-go-backend/
-├── app01/  # Hello World
-├── app02/  # Variáveis e Tipos
-├── app03/  # Estruturas de Controle
-├── app04/  # Funções
-├── app05/  # Estruturas e Interfaces
-├── app06/  # Concorrência
-├── app07/  # APIs REST Básicas
-├── app08/  # Templates HTML
-├── app09/  # Banco de Dados
-├── app10/  # Padrões de Design
-├── app11/  # Middleware para Autenticação e Logging
-├── app12/  # Upload de Arquivos
-├── app13/  # Testes Automatizados
-├── app14/  # API RESTful com Boas Práticas
-└── app15/  # Blog API com Arquitetura Hexagonal
-```
-
-## Contribuição
-
-Sinta-se à vontade para contribuir com este repositório, seja melhorando as aplicações existentes ou adicionando novas.
+[MIT](LICENSE)
