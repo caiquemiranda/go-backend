@@ -5,7 +5,7 @@ Este projeto implementa um sistema de gerenciamento de biblioteca com separaçã
 
 ## Estrutura do Projeto
 ```
-app7/
+app07/
 ├── models/      # Definição das estruturas de dados
 ├── services/    # Regras de negócio e operações de dados
 ├── handlers/    # Manipulação de requisições HTTP
@@ -14,7 +14,7 @@ app7/
 
 ## Como executar
 ```bash
-cd app7
+cd app07
 go run main.go
 ```
 

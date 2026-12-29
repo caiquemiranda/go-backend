@@ -12,7 +12,7 @@ Este projeto implementa um sistema de gerenciamento de produtos utilizando GORM,
 ## Como executar
 1. Navegue até o diretório do projeto:
 ```
-cd app9
+cd app09
 ```
 
 2. Baixe as dependências:
