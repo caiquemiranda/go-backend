@@ -5,12 +5,10 @@ import (
 	"fmt"
 	"log"
 	"net/http"
-	"time"
 
 	"app10/handlers"
 	"app10/middlewares"
 	"app10/models"
-	"app10/utils"
 )
 
 func main() {
