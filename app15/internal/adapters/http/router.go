@@ -16,13 +16,11 @@ import (
 )
 
 // SetupRouter configura as rotas e middlewares da aplicação
-func SetupRouter() http.Handler {
+func SetupRouter(jwtKey string, jwtExp time.Duration) http.Handler {
 	// Inicializar repositórios
 	userRepo := memory.NewUserRepository()
 
 	// Inicializar serviços de aplicação
-	jwtKey := "sua-chave-secreta-aqui" // Deve ser configurado via ambiente em produção
-	jwtExp := 24 * time.Hour
 	authService := application.NewAuthService(userRepo, jwtKey, jwtExp)
 
 	// Inicializar handlers HTTP
@@ -82,4 +80,4 @@ func NewRepositories() (repositories.UserRepository, repositories.PostRepository
 	var commentRepo repositories.CommentRepository
 	
 	return userRepo, postRepo, commentRepo
-} 
+}
