@@ -4,8 +4,8 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"../models"
-	"../utils"
+	"app10/models"
+	"app10/utils"
 )
 
 // RepositorioUsuario define a interface para acessar dados de usuário

@@ -62,7 +62,7 @@ func NovoNotaRepository(db *sql.DB) *NotaRepository {
 
 // Criar insere uma nova nota no banco de dados
 func (r *NotaRepository) Criar(nota Nota) (Nota, error) {
-	sql := `
+	consulta := `
 	INSERT INTO notas (titulo, conteudo, categoria, data_criacao, arquivada)
 	VALUES (?, ?, ?, ?, ?)
 	`
@@ -71,7 +71,7 @@ func (r *NotaRepository) Criar(nota Nota) (Nota, error) {
 	nota.DataCriacao = time.Now()
 
 	// Executa a inserção
-	result, err := r.db.Exec(sql, nota.Titulo, nota.Conteudo, nota.Categoria, nota.DataCriacao, nota.Arquivada)
+	result, err := r.db.Exec(consulta, nota.Titulo, nota.Conteudo, nota.Categoria, nota.DataCriacao, nota.Arquivada)
 	if err != nil {
 		return Nota{}, err
 	}
@@ -90,14 +90,14 @@ func (r *NotaRepository) Criar(nota Nota) (Nota, error) {
 
 // ObterTodas retorna todas as notas
 func (r *NotaRepository) ObterTodas() ([]Nota, error) {
-	sql := `
+	consulta := `
 	SELECT id, titulo, conteudo, categoria, data_criacao, arquivada 
 	FROM notas
 	ORDER BY data_criacao DESC
 	`
 
 	// Executa a consulta
-	rows, err := r.db.Query(sql)
+	rows, err := r.db.Query(consulta)
 	if err != nil {
 		return nil, err
 	}
@@ -119,7 +119,7 @@ func (r *NotaRepository) ObterTodas() ([]Nota, error) {
 
 // ObterPorCategoria retorna notas filtradas por categoria
 func (r *NotaRepository) ObterPorCategoria(categoria string) ([]Nota, error) {
-	sql := `
+	consulta := `
 	SELECT id, titulo, conteudo, categoria, data_criacao, arquivada 
 	FROM notas
 	WHERE categoria = ?
@@ -127,7 +127,7 @@ func (r *NotaRepository) ObterPorCategoria(categoria string) ([]Nota, error) {
 	`
 
 	// Executa a consulta
-	rows, err := r.db.Query(sql, categoria)
+	rows, err := r.db.Query(consulta, categoria)
 	if err != nil {
 		return nil, err
 	}
@@ -149,7 +149,7 @@ func (r *NotaRepository) ObterPorCategoria(categoria string) ([]Nota, error) {
 
 // ObterPorID obtém uma nota pelo ID
 func (r *NotaRepository) ObterPorID(id int) (Nota, error) {
-	sql := `
+	consulta := `
 	SELECT id, titulo, conteudo, categoria, data_criacao, arquivada 
 	FROM notas 
 	WHERE id = ?
@@ -157,7 +157,7 @@ func (r *NotaRepository) ObterPorID(id int) (Nota, error) {
 
 	// Executa a consulta
 	var nota Nota
-	err := r.db.QueryRow(sql, id).Scan(&nota.ID, &nota.Titulo, &nota.Conteudo, &nota.Categoria, &nota.DataCriacao, &nota.Arquivada)
+	err := r.db.QueryRow(consulta, id).Scan(&nota.ID, &nota.Titulo, &nota.Conteudo, &nota.Categoria, &nota.DataCriacao, &nota.Arquivada)
 	if err != nil {
 		if err == sql.ErrNoRows {
 			return Nota{}, fmt.Errorf("nota não encontrada: %w", err)
@@ -170,14 +170,14 @@ func (r *NotaRepository) ObterPorID(id int) (Nota, error) {
 
 // Atualizar modifica uma nota existente
 func (r *NotaRepository) Atualizar(id int, nota Nota) (Nota, error) {
-	sql := `
+	consulta := `
 	UPDATE notas
 	SET titulo = ?, conteudo = ?, categoria = ?, arquivada = ?
 	WHERE id = ?
 	`
 
 	// Executa a atualização
-	_, err := r.db.Exec(sql, nota.Titulo, nota.Conteudo, nota.Categoria, nota.Arquivada, id)
+	_, err := r.db.Exec(consulta, nota.Titulo, nota.Conteudo, nota.Categoria, nota.Arquivada, id)
 	if err != nil {
 		return Nota{}, err
 	}
@@ -193,23 +193,23 @@ func (r *NotaRepository) Atualizar(id int, nota Nota) (Nota, error) {
 
 // Remover exclui uma nota pelo ID
 func (r *NotaRepository) Remover(id int) error {
-	sql := `DELETE FROM notas WHERE id = ?`
+	consulta := `DELETE FROM notas WHERE id = ?`
 
 	// Executa a remoção
-	_, err := r.db.Exec(sql, id)
+	_, err := r.db.Exec(consulta, id)
 	return err
 }
 
 // ArquivarNota altera o status de arquivamento de uma nota
 func (r *NotaRepository) ArquivarNota(id int, arquivar bool) (Nota, error) {
-	sql := `
+	consulta := `
 	UPDATE notas
 	SET arquivada = ?
 	WHERE id = ?
 	`
 
 	// Executa a atualização
-	_, err := r.db.Exec(sql, arquivar, id)
+	_, err := r.db.Exec(consulta, arquivar, id)
 	if err != nil {
 		return Nota{}, err
 	}

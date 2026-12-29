@@ -6,9 +6,9 @@ import (
 	"strconv"
 	"strings"
 
-	"../middlewares"
-	"../models"
-	"../utils"
+	"app10/middlewares"
+	"app10/models"
+	"app10/utils"
 )
 
 // RepositorioRecurso define a interface para acessar dados de recursos
