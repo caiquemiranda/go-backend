@@ -1,0 +1,24 @@
+name: Docker
+
+on:
+  pull_request:
+    paths: ['**/Dockerfile', '**/go.*', '**.go', 'compose.yaml', '.github/workflows/docker.yml']
+
+permissions:
+  contents: read
+
+jobs:
+  imagens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker compose up --build --detach
+      - name: Espera cada app responder
+        run: |
+          for porta in $(seq 8001 8015); do
+            curl --silent --output /dev/null --write-out "$porta: %{http_code}\n" \
+              --retry 10 --retry-delay 1 --retry-all-errors "http://localhost:$porta/"
+          done
+      - name: Mostra os logs
+        if: failure()
+        run: docker compose ps --all && docker compose logs

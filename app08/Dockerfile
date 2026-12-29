@@ -1,19 +1,22 @@
-FROM golang:1.20-alpine AS builder
+FROM golang:1.23-alpine AS builder
 
 WORKDIR /app
 
-# Copiar apenas o arquivo go.mod primeiro para aproveitar o cache do Docker
-COPY go.mod ./
+# O driver do SQLite é escrito em C
+RUN apk --no-cache add gcc musl-dev
+
+# Copiar apenas go.mod e go.sum primeiro para aproveitar o cache do Docker
+COPY go.* ./
 RUN go mod download
 
 # Agora copiar o restante dos fontes
 COPY . .
 
 # Compilar o aplicativo
-RUN CGO_ENABLED=0 GOOS=linux go build -o app08 .
+RUN CGO_ENABLED=1 GOOS=linux go build -o app08 .
 
 # Imagem final, usando alpine mínimo
-FROM alpine:3.17
+FROM alpine:3.20
 
 WORKDIR /app
 
@@ -27,4 +30,4 @@ COPY --from=builder /app/app08 .
 EXPOSE 8080
 
 # Comando para executar o aplicativo
-CMD ["./app08"] 
+CMD ["./app08"]

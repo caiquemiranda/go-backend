@@ -1,9 +1,9 @@
-FROM golang:1.20-alpine AS builder
+FROM golang:1.23-alpine AS builder
 
 WORKDIR /app
 
-# Copiar apenas o arquivo go.mod primeiro para aproveitar o cache do Docker
-COPY go.mod ./
+# Copiar apenas go.mod e go.sum primeiro para aproveitar o cache do Docker
+COPY go.* ./
 RUN go mod download
 
 # Agora copiar o restante dos fontes
@@ -13,7 +13,7 @@ COPY . .
 RUN CGO_ENABLED=0 GOOS=linux go build -o app03 .
 
 # Imagem final, usando alpine mínimo
-FROM alpine:3.17
+FROM alpine:3.20
 
 WORKDIR /app
 
@@ -28,5 +28,3 @@ EXPOSE 8080
 
 # Comando para executar o aplicativo
 CMD ["./app03"]
-
- 

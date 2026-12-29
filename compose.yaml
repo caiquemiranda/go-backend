@@ -1,0 +1,71 @@
+# Cada app fica na porta 80 + número: app01 em 8001, app15 em 8015
+services:
+  app01:
+    build: ./app01
+    ports: ['8001:8080']
+
+  app02:
+    build: ./app02
+    ports: ['8002:8080']
+
+  app03:
+    build: ./app03
+    ports: ['8003:8080']
+
+  app04:
+    build: ./app04
+    ports: ['8004:8080']
+
+  app05:
+    build: ./app05
+    ports: ['8005:8080']
+
+  app06:
+    build: ./app06
+    ports: ['8006:8080']
+
+  app07:
+    build: ./app07
+    ports: ['8007:8080']
+
+  app08:
+    build: ./app08
+    ports: ['8008:8080']
+
+  app09:
+    build: ./app09
+    ports: ['8009:8080']
+
+  app10:
+    build: ./app10
+    ports: ['8010:8080']
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_REFRESH_SECRET: ${JWT_REFRESH_SECRET:-}
+
+  app11:
+    build: ./app11
+    ports: ['8011:8080']
+
+  app12:
+    build: ./app12
+    ports: ['8012:8080']
+    volumes: ['uploads:/app/uploads']
+
+  app13:
+    build: ./app13
+    ports: ['8013:8080']
+
+  app14:
+    build: ./app14
+    ports: ['8014:8080']
+
+  app15:
+    build: ./app15
+    ports: ['8015:8080']
+    environment:
+      JWT_SECRET: ${JWT_SECRET:-}
+      JWT_EXPIRATION: ${JWT_EXPIRATION:-24h}
+
+volumes:
+  uploads:
