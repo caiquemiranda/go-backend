@@ -7,10 +7,10 @@ import (
 	"net/http"
 	"time"
 
-	"./handlers"
-	"./middlewares"
-	"./models"
-	"./utils"
+	"app10/handlers"
+	"app10/middlewares"
+	"app10/models"
+	"app10/utils"
 )
 
 func main() {

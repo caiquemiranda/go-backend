@@ -5,7 +5,7 @@ import (
 	"encoding/json"
 	"net/http"
 
-	"../utils"
+	"app10/utils"
 )
 
 // Chaves para o contexto da requisição
@@ -86,7 +86,7 @@ func RequererAutorizacao(papel string) func(http.Handler) http.Handler {
 			// Continua para o próximo handler
 			next.ServeHTTP(w, r)
 		})
-	})
+	}
 }
 
 // Logger é um middleware que registra informações sobre a requisição
