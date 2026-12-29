@@ -12,9 +12,7 @@ Este projeto implementa um sistema de gerenciamento de notas com persistência e
 
 ## Como executar
 ```bash
-cd app8
-go mod init app8
-go get github.com/mattn/go-sqlite3
+cd app08
 go run main.go
 ```
 

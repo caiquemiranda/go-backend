@@ -3,14 +3,12 @@
 ## Descrição
 Este projeto implementa uma API completa para um sistema de blog, utilizando arquitetura hexagonal (também conhecida como arquitetura de portas e adaptadores) para garantir uma separação clara de responsabilidades e facilitar a manutenção e testabilidade do código.
 
-## Características
-- Sistema completo de autenticação com JWT
-- Operações CRUD para posts e comentários
-- Validação robusta de dados
-- Tratamento de erros centralizado
-- Logs estruturados
-- Documentação de API com Swagger
-- Arquitetura limpa e testável
+## O que funciona hoje
+- Cadastro, login e perfil do usuário, com tokens JWT
+- Usuários guardados em memória, por trás de uma interface que permite trocar o banco
+- Entidades e serviços de posts e comentários, com as regras de negócio
+
+As rotas de posts e comentários ainda não foram ligadas à API.
 
 ## Arquitetura do Projeto
 
@@ -45,22 +43,12 @@ app15/
 │       │   └── router.go    # Configuração de rotas
 │       └── db/              # Adaptadores para banco de dados
 │           └── memory/      # Implementação em memória
-│
-├── pkg/                     # Código potencialmente reutilizável
-│   ├── logger/              # Pacote de logging
-│   ├── validator/           # Pacote de validação
-│   └── jwt/                 # Pacote para JWT
-│
-├── docs/                    # Documentação
-│   └── swagger/             # Documentação da API
-│
-└── tests/                   # Testes de integração e ponta a ponta
 ```
 
 ## Como Executar
 1. Certifique-se de ter Go instalado (versão 1.20+)
 2. Clone este repositório
-3. Configure as variáveis de ambiente (ou crie um arquivo `.env` baseado no `.env.example`)
+3. Defina as variáveis de ambiente listadas no `.env.example`. O arquivo `.env` não é lido automaticamente
 4. Execute o comando:
    ```
    go run cmd/api/main.go
@@ -72,25 +60,13 @@ app15/
 ### Autenticação
 - `POST /api/auth/register` - Registro de novo usuário
 - `POST /api/auth/login` - Login de usuário
-
-### Posts
-- `GET /api/posts` - Listar todos os posts
-- `GET /api/posts/{id}` - Obter detalhes de um post
-- `POST /api/posts` - Criar um novo post
-- `PUT /api/posts/{id}` - Atualizar um post existente
-- `DELETE /api/posts/{id}` - Remover um post
-
-### Comentários
-- `GET /api/posts/{postId}/comments` - Listar comentários de um post
-- `POST /api/posts/{postId}/comments` - Adicionar comentário a um post
-- `PUT /api/comments/{id}` - Atualizar um comentário
-- `DELETE /api/comments/{id}` - Remover um comentário
+- `GET /api/auth/profile` - Dados do usuário autenticado
+- `GET /health` - Situação do servidor
 
 ## Conceitos Abordados
 - **Arquitetura Hexagonal**: Separação clara entre domínio, aplicação e infraestrutura
 - **SOLID**: Aplicação dos princípios SOLID
 - **Injeção de Dependência**: Desacoplamento através de interfaces
-- **Desenvolvimento Orientado a Testes**: Projeto estruturado para facilitar testes
 - **Clean Code**: Práticas de código limpo e manutenível
 - **RESTful API**: Design de API seguindo princípios REST
 - **Autenticação e Autorização**: Implementação de sistema de autenticação com JWT
