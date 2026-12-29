@@ -4,6 +4,7 @@ import (
 	"encoding/json"
 	"net/http"
 	"net/http/httptest"
+	"strings"
 	"testing"
 )
 
@@ -119,7 +120,7 @@ func TestDivisaoEndpoint(t *testing.T) {
 
 			// Verificar resultado ou erro
 			if teste.temErro {
-				if resposta.Erro == "" || !contains(resposta.Erro, teste.resultadoOuErro) {
+				if resposta.Erro == "" || !strings.Contains(resposta.Erro, teste.resultadoOuErro) {
 					t.Errorf("Esperava erro contendo '%s', obteve '%s'", teste.resultadoOuErro, resposta.Erro)
 				}
 			} else {
@@ -183,7 +184,7 @@ func TestRaizEndpoint(t *testing.T) {
 
 			// Verificar resultado ou erro
 			if teste.temErro {
-				if resposta.Erro == "" || !contains(resposta.Erro, teste.resultadoOuErro) {
+				if resposta.Erro == "" || !strings.Contains(resposta.Erro, teste.resultadoOuErro) {
 					t.Errorf("Esperava erro contendo '%s', obteve '%s'", teste.resultadoOuErro, resposta.Erro)
 				}
 			} else {
@@ -200,8 +201,3 @@ func TestRaizEndpoint(t *testing.T) {
 		})
 	}
 }
-
-// Função auxiliar para verificar se uma string contém outra
-func contains(s, substr string) bool {
-	return s != "" && substr != "" && len(s) >= len(substr) && s[0:len(substr)] == substr
-} 
