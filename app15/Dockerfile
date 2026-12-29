@@ -22,6 +22,7 @@ RUN apk --no-cache add ca-certificates tzdata
 
 # Copiar o binário compilado e arquivos de configuração
 COPY --from=builder /app/app15 .
+
 # Expor porta
 EXPOSE 8080
 
