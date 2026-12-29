@@ -1,24 +1,45 @@
 package utils
 
 import (
+	"crypto/rand"
+	"encoding/hex"
 	"errors"
 	"fmt"
+	"log"
 	"net/http"
+	"os"
 	"strings"
 	"time"
 
 	"github.com/golang-jwt/jwt/v5"
 )
 
-// Configuração do JWT
+// Validade dos tokens
 const (
-	// Na aplicação real, essas chaves deveriam ser armazenadas de forma segura
-	// e não diretamente no código-fonte
-	jwtSecret           = "meu_segredo_super_secreto_123"
 	jwtExpirationHours  = 24
-	jwtRefreshSecret    = "meu_segredo_super_secreto_para_refresh_456"
 	jwtRefreshExpMonths = 1
 )
+
+// Chaves de assinatura, lidas do ambiente
+var (
+	jwtSecret        = carregarSegredo("JWT_SECRET")
+	jwtRefreshSecret = carregarSegredo("JWT_REFRESH_SECRET")
+)
+
+// carregarSegredo lê a chave do ambiente. Sem ela, gera uma chave aleatória,
+// e os tokens deixam de valer quando o servidor reinicia.
+func carregarSegredo(nome string) string {
+	if valor := os.Getenv(nome); valor != "" {
+		return valor
+	}
+	log.Printf("%s não definida: usando uma chave temporária", nome)
+
+	chave := make([]byte, 32)
+	if _, err := rand.Read(chave); err != nil {
+		log.Fatalf("Erro ao gerar chave temporária: %v", err)
+	}
+	return hex.EncodeToString(chave)
+}
 
 // UserClaims define as claims personalizadas para o token JWT
 type UserClaims struct {

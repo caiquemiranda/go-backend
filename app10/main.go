@@ -12,6 +12,20 @@ import (
 )
 
 func main() {
+	mux := configurarRotas()
+
+	// Inicia o servidor
+	fmt.Println("=== API com Autenticação e Middlewares ===")
+	fmt.Println("Servidor iniciado na porta 8080")
+	fmt.Println("Usuários iniciais:")
+	fmt.Println("  - Admin: admin@exemplo.com / senha123")
+	fmt.Println("  - Editor: editor@exemplo.com / senha123")
+	fmt.Println("  - Usuário: usuario@exemplo.com / senha123")
+	log.Fatal(http.ListenAndServe(":8080", mux))
+}
+
+// configurarRotas monta os repositórios, os dados iniciais e as rotas da API
+func configurarRotas() http.Handler {
 	// Inicializa os repositórios
 	repoUsuario := models.NovoRepositorioUsuarioMemoria()
 	repoRecurso := models.NovoRepositorioRecursoMemoria()
@@ -101,14 +115,7 @@ func main() {
 		}`)
 	})
 
-	// Inicia o servidor
-	fmt.Println("=== API com Autenticação e Middlewares ===")
-	fmt.Println("Servidor iniciado na porta 8080")
-	fmt.Println("Usuários iniciais:")
-	fmt.Println("  - Admin: admin@exemplo.com / senha123")
-	fmt.Println("  - Editor: editor@exemplo.com / senha123")
-	fmt.Println("  - Usuário: usuario@exemplo.com / senha123")
-	log.Fatal(http.ListenAndServe(":8080", mux))
+	return mux
 }
 
 // criarUsuariosIniciais adiciona usuários de exemplo ao repositório
