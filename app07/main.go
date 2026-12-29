@@ -5,9 +5,9 @@ import (
 	"log"
 	"net/http"
 
-	"./handlers"
-	"./models"
-	"./services"
+	"app07/handlers"
+	"app07/models"
+	"app07/services"
 )
 
 func main() {

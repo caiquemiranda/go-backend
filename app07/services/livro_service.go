@@ -4,7 +4,7 @@ import (
 	"errors"
 	"sync"
 
-	"../models"
+	"app07/models"
 )
 
 // Erros comuns

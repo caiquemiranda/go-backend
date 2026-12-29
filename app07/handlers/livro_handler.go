@@ -6,8 +6,8 @@ import (
 	"strconv"
 	"strings"
 
-	"../models"
-	"../services"
+	"app07/models"
+	"app07/services"
 )
 
 // LivroHandler gerencia as requisições HTTP relacionadas a livros
